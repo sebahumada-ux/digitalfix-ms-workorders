@@ -12,7 +12,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
-import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -29,17 +28,14 @@ public class KafkaWorkOrderEventPublisher {
                     KafkaWorkOrderEventPublisher.class
             );
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
-    private final JsonMapper jsonMapper;
+    private final KafkaTemplate<String, OrdenEvento> kafkaTemplate;
     private final String topico;
 
     public KafkaWorkOrderEventPublisher(
-            KafkaTemplate<String, String> kafkaTemplate,
-            JsonMapper jsonMapper,
+            KafkaTemplate<String, OrdenEvento> kafkaTemplate,
             @Value("${app.kafka.topics.workorders}") String topico) {
 
         this.kafkaTemplate = kafkaTemplate;
-        this.jsonMapper = jsonMapper;
         this.topico = topico;
     }
 
@@ -59,10 +55,9 @@ public class KafkaWorkOrderEventPublisher {
                     Instant.now().toString()
             );
 
-            String json = jsonMapper.writeValueAsString(evento);
             String clave = String.valueOf(ordenId);
 
-            kafkaTemplate.send(topico, clave, json)
+            kafkaTemplate.send(topico, clave, evento)
                     .whenComplete((resultado, error) -> {
 
                         if (error != null) {
