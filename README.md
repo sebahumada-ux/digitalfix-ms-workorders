@@ -212,3 +212,7 @@ Actualmente se encuentran implementados y validados:
 * Comunicación con el BFF.
 * Ejecución mediante Docker.
 * Despliegue en AWS EC2.
+
+## Cierre EFT — 6 de diciembre de 2026
+
+Workorders publica eventos tipados mediante serialización JSON con eventId, workOrderId, clienteId, estado, tecnicoId y timestamp UTC. Usa ID de orden como key y acks=all. Se habilita con KAFKA_ENABLED=true y KAFKA_BOOTSTRAP_SERVERS. En AWS se verificó Oracle y publicación de eventos CREADA y ASIGNADA de una misma orden con offsets consecutivos, además de comandos RabbitMQ procesados por Notify. Mantener credenciales y Wallet fuera de Git.
